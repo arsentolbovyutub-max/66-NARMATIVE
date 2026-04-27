@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background: #f9f9f9;
+        font-family: sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .testimonial{
+        text-align:  center;
+        width: 850px;
+        position: relative;
+    }
+
+    .testimonial__card{
+        background: white;
+        padding: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .testimonial__content{
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        text-align: left;
+    }
+
+    .testimonial__author{
+        flex: 0 0 180px;
+        text-align: center;
+        gap: 40px;
+        text-align: center;
+        border-right: 1px solid #eee;
+        padding-right: 30px;
+    }
+
+    .testimonial__image{
+        width: 130px;
+        height: 130px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .stasrs{
+        color: #f39c12;
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .testimonial__info{
+        flex: 1;
+    }
+
+    .quote{
+        font-size: 60px;
+        color: #e0e0e0;
+        display: block;
+        margin-bottom: -20px;
+        }
+
+        #text{
+            font-style: italic;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .testimonial__nav{
+            position: absolute;
+            top : 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .testimonial__nav--prev{
+            left: -22px;
+        }
+        .testimonial__nav--next{
+            right: -22px;
+        }
+
+        .testimonial__nav:hover{
+            background: #f5f5f5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial__dots{
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .dot{
+            width: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .dot-active{
+            background: #5c6bc0;
+        }
+</style>
+<body>
+    <center>
+        <section class="testimonial">
+            <h2>Testimonial</h2>
+            <p></p>
+
+            <div class="testimonial__card">
+                <button class="testimonial__nav testimonial__nav--prev" id="prev"> < </button>
+
+                <div class="testimonial__content">
+                    <div class="testimonial__author">
+                        <img  src="" id="img" class="testimonial__image">
+                        <h3 id="name"></h3>
+                        <p id="role"></p>
+                        <div class="stars">★★★★★</div>
+                    </div>
+
+                    <div class="testimonial__info">
+                        <span class="quote">“</span>
+                        <p id="text"></p>
+                    </div>
+                </div>
+
+                <button class="testimonial__nav testimonial__nav--next" id="next"> > </button>
+            </div>
+
+            <div class="testimonial__dots" id="dots"></div>
+        </section>
+    </center>
+
+    <script>
+        const data = [
+            {
+                name: "John Doe",
+                role: "Software Engineer",
+                text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+                img: "https://randomuser.me/api/portraits/men/1.jpg"
+            },
+
+            {
+                name: "Jane Smith",
+                role: "Product Manager",
+                text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                img: "https://randomuser.me/api/portraits/women/1.jpg"
+            },  
+            {
+                name: "Alice Johnson",
+                role: "UX Designer",
+                text: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+                img: "https://randomuser.me/api/portraits/women/2.jpg" 
+            }
+
+        ];
+
+
+    let i = 0;
+
+    function show() {
+        const user = data[i];
+        document.getElementById("img").src = user.img;
+        document.getElementById("name").innerText = user.name;    
+        document.getElementById("role").innerText = user.role;
+        document.getElementById("text").innerText = user.text;
+
+        document.getElementById("dots").innerHTML = data.map((_, index) => `<div class="dot ${index === i ? 'active' : ''}"></div>`).join('');
+    }
+    document.getElementById("prev").addEventListener("click", () => {
+        i = (i - 1 + data.length) % data.length;
+        show();
+    });
+    document.getElementById("next").addEventListener("click", () => {
+        i = (i + 1) % data.length;
+        show();
+    });
+
+    show();
+    </script>
+</body>
+</html>
